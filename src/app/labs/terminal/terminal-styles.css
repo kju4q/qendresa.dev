@@ -474,7 +474,7 @@
 }
 
 :root body:has(.qos-landing) {
-  background: var(--ground) !important;
+  background: var(--pink-soft) !important;
 }
 
 /* 7% paper grain on the ground, behind the terminal */

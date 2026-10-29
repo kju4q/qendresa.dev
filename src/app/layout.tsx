@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Figtree, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Figtree, IBM_Plex_Mono, Young_Serif } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-figtree",
 });
 const plexMono = IBM_Plex_Mono({
@@ -13,6 +13,14 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-plex-mono",
 });
+const youngSerif = Young_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-young-serif",
+});
+
+// Applies the saved theme before first paint so dark mode doesn't flash
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}`;
 
 export const metadata: Metadata = {
   title: "Qendresa Hoti",
@@ -30,8 +38,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${plexMono.variable} h-full`}
+      className={`${figtree.variable} ${plexMono.variable} ${youngSerif.variable} h-full`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${inter.className} h-full`}
         // Explicitly allow Grammarly attributes to prevent React hydration warnings

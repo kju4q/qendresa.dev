@@ -4,6 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Home page earth tints and warm ground */
+:root {
+  --earth-a: #efe3dc;
+  --earth-b: #ede8dc;
+  --earth-c: #e8e3ee;
+  --ground-warm: #fcfaf7;
+}
+
+:root[data-theme="dark"] {
+  --earth-a: #3d2f33;
+  --earth-b: #3a342a;
+  --earth-c: #362f3f;
+  --ground-warm: var(--ground);
+}
+
 /* Ensure full height for all elements */
 html, body, #__next {
   height: 100%;

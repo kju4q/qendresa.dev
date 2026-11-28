@@ -1,6 +1,7 @@
-// Writes src/content/commits.json from this repo's git log: commits per day,
-// keyed by the author date in the author's own timezone, with the first line
-// of each message. The home page reads that file, so the page never runs git.
+// Writes src/content/commits.json from this repo's git log: commits per day
+// with the first line of each message. Days are author dates in this
+// machine's local timezone, the same one the page uses for "today".
+// The page reads the file and never runs git itself.
 // Runs before every build (npm run build) and on its own with npm run commits.
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
@@ -10,8 +11,8 @@ const MAX_MESSAGES = 5;
 
 let log;
 try {
-  // %ad with iso-strict keeps the author's offset, so the date part is their local day
-  log = execFileSync("git", ["log", "--date=iso-strict", "--format=%ad%x1f%s"], {
+  // format-local converts each author date to this machine's timezone
+  log = execFileSync("git", ["log", "--date=format-local:%Y-%m-%d", "--format=%ad%x1f%s"], {
     encoding: "utf8",
     maxBuffer: 16 * 1024 * 1024,
   });

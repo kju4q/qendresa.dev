@@ -36,7 +36,7 @@
         "basic design of my site"
       ]
     },
-    "2024-10-10": {
+    "2024-10-09": {
       "count": 1,
       "messages": [
         "add description"
@@ -84,20 +84,15 @@
         "changes"
       ]
     },
-    "2024-12-03": {
-      "count": 1,
-      "messages": [
-        "changes"
-      ]
-    },
     "2024-12-04": {
-      "count": 2,
+      "count": 3,
       "messages": [
+        "changes",
         "changes",
         "changes"
       ]
     },
-    "2024-12-06": {
+    "2024-12-07": {
       "count": 2,
       "messages": [
         "changes",
@@ -150,15 +145,10 @@
         "changes on blog page"
       ]
     },
-    "2025-08-25": {
-      "count": 1,
-      "messages": [
-        "bugfixes"
-      ]
-    },
     "2025-08-26": {
-      "count": 2,
+      "count": 3,
       "messages": [
+        "bugfixes",
         "nomad location added",
         "enhancements"
       ]
@@ -197,7 +187,7 @@
         "updates: added talks section"
       ]
     },
-    "2025-09-19": {
+    "2025-09-20": {
       "count": 2,
       "messages": [
         "fixes",
@@ -283,11 +273,13 @@
       ]
     },
     "2026-11-28": {
-      "count": 3,
+      "count": 5,
       "messages": [
         "Merge pull request #1 from kju4q/agent-file",
         "Merge main, add llms.txt link",
-        "Replace /home hero title, bio and closing line"
+        "Replace /home hero title, bio and closing line",
+        "Show this repo's commits in a rolling three-month graph on /home",
+        "Add placeholder /resources, /products and /writing pages so home links resolve"
       ]
     }
   }

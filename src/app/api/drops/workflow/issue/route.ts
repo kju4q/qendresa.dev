@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getSupabaseServer } from "@/lib/server/supabase";
-import { subscribeToMailchimp } from "@/lib/server/mailchimp";
+import { addSubscriber } from "@/lib/server/subscribers";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await subscribeToMailchimp({ email, firstName, lastName });
+    await addSubscriber(email, "workflow-drop");
 
     const supabaseServer = getSupabaseServer();
     let token = "";

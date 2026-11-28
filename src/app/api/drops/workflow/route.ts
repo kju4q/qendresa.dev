@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseServer } from "@/lib/server/supabase";
-import { subscribeToMailchimp } from "@/lib/server/mailchimp";
+import { addSubscriber } from "@/lib/server/subscribers";
 
 export const dynamic = "force-dynamic";
 
@@ -103,11 +103,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await subscribeToMailchimp({
-      email: finalEmail,
-      firstName: finalFirstName,
-      lastName: finalLastName,
-    });
+    await addSubscriber(finalEmail, "workflow-drop");
 
     const { data: updated, error: updateError } = await supabaseServer
       .from("drop_tokens")

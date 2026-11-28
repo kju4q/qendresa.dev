@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Status = "idle" | "loading" | "subscribed" | "exists";
+type Status = "idle" | "loading" | "done";
 
 export default function NewsletterBlock() {
   const [email, setEmail] = useState("");
@@ -15,29 +15,26 @@ export default function NewsletterBlock() {
     setError(null);
 
     try {
-      const response = await fetch("/api/newsletter", {
+      const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
       const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        if (response.status === 409) {
-          setStatus("exists");
-          return;
-        }
-        throw new Error(data?.error || "Failed to subscribe.");
-      }
-
-      setStatus("subscribed");
+      if (!response.ok) throw new Error(data?.error || "That didn't go through. Try again in a minute.");
+      setStatus("done");
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Failed to subscribe.");
+      // fetch itself throws a TypeError when the network drops, so give that our own line
+      setError(
+        error instanceof Error && !(error instanceof TypeError)
+          ? error.message
+          : "That didn't go through. Try again in a minute."
+      );
       setStatus("idle");
     }
   };
 
-  const done = status === "subscribed" || status === "exists";
+  const done = status === "done";
 
   return (
     <section className="news">
@@ -48,7 +45,7 @@ export default function NewsletterBlock() {
       <p>What I&apos;m building, what I&apos;d change, and what I learned.</p>
       {done ? (
         <span className="status" role="status">
-          {status === "subscribed" ? "you're in" : "you're already on the list"}
+          You&apos;re in. First one lands soon.
         </span>
       ) : (
         <form className="form" onSubmit={handleSubmit}>

@@ -188,3 +188,7 @@ body:has(.home-page)::before {
     transform: none;
   }
 }
+
+/* placeholder section pages */
+.home-page .hero.placeholder { grid-template-columns: 1fr; }
+.home-page .hero.placeholder .filling { margin-top: 16px; font-family: var(--font-mono); font-size: 14px; color: var(--muted); }

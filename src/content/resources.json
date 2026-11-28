@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Three harnesses",
+    "description": "I gave Claude Code, Codex and Hermes the same task. What each one did, plus my starter folder.",
+    "moment": "build",
+    "type": "doc",
+    "keyword": "HARNESS",
+    "url": "https://github.com/kju4q/q-agent-harness/blob/main/docs/three-harnesses.md"
+  },
+  {
+    "title": "The trust questions",
+    "description": "Four questions I run before I merge anything.",
+    "moment": "think",
+    "type": "skill",
+    "keyword": "THINK",
+    "url": "https://github.com/kju4q/q-claude-skills/blob/main/skills/thinking/trust-questions.md"
+  },
+  {
+    "title": "Five Claude techniques",
+    "description": "The five techniques I use with Claude, the 2026 set.",
+    "moment": "think",
+    "type": "doc",
+    "keyword": "THINK",
+    "url": "https://github.com/kju4q/q-claude-skills/blob/main/skills/thinking/techniques-2026.md"
+  },
+  {
+    "title": "Five repos, running list",
+    "description": "My running list of the repos the AI builder community can't stop talking about.",
+    "moment": "build",
+    "type": "gist",
+    "keyword": "REPOS",
+    "url": "https://gist.github.com/kju4q/ae02deb4b05032a6a58d0692bd908c85"
+  },
+  {
+    "title": "AI weekend builds, vol 6",
+    "description": "Volume six of my weekend builds: the twenty-minute model and four plans.",
+    "moment": "build",
+    "type": "repo",
+    "keyword": "BUILD",
+    "url": "https://github.com/kju4q/ai-weekend-builds/tree/main/vol-6"
+  },
+  {
+    "title": "The mirror build log",
+    "description": "My build log: 24 Codex prompts over four weeks, all on one local model.",
+    "moment": "know",
+    "type": "gist",
+    "keyword": "MIRROR",
+    "url": "https://gist.github.com/kju4q/ed77663a9442d52266edea43127cf0de"
+  },
+  {
+    "title": "The CLAUDE.md audit",
+    "description": "I use this prompt to sort every line of a CLAUDE.md into keep, delete or rewrite.",
+    "moment": "check",
+    "type": "prompt",
+    "keyword": "AUDIT",
+    "url": "https://gist.github.com/kju4q/a1fae2102ccfff7b76179f6c4c6a556f"
+  },
+  {
+    "title": "Build a site an agent can read",
+    "description": "The five prompts I use for it, plus the agent file.",
+    "moment": "build",
+    "type": "prompt",
+    "keyword": "SITE",
+    "url": "https://gist.github.com/kju4q/1d877db5c24705ee36d6338063c0f132"
+  },
+  {
+    "title": "Three habits",
+    "description": "What I do when Claude Code feels expensive and sloppy.",
+    "moment": "check",
+    "type": "doc",
+    "keyword": "CLAUDE",
+    "url": "https://github.com/kju4q/q-agent-harness/blob/main/docs/three-habits.md"
+  }
+]

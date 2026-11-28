@@ -43,6 +43,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="alternate" type="text/plain" href="/llms.txt" />
       </head>
       <body
         className={`${inter.className} h-full`}

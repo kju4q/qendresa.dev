@@ -2,7 +2,7 @@
 // with the first line of each message. Days are author dates in this
 // machine's local timezone, the same one the page uses for "today".
 // The page reads the file and never runs git itself.
-// Runs before every build (npm run build) and on its own with npm run commits.
+// Not part of the build. Run it locally with npm run graph and commit the result.
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 

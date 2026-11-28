@@ -20,6 +20,11 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Contribution graph
+
+The graph on /home reads `src/content/commits.json`, which the build does not regenerate.
+Run `npm run graph` locally to refresh it from git log, then commit the file.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

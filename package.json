@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "commits": "node scripts/commits.mjs",
-    "build": "npm run commits && next build",
+    "build": "next build",
+    "graph": "node scripts/commits.mjs",
     "start": "next start",
     "lint": "next lint"
   },

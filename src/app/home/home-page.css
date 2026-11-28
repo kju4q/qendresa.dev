@@ -90,7 +90,7 @@ body:has(.home-page)::before {
 .home-page .sec h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin: 10px 0 28px; text-wrap: balance; }
 .home-page .rule { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
 .home-page .rule i { flex: 1; border-top: 1px solid var(--line); }
-.home-page .graph { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 20px 12px; overflow: auto; }
+.home-page .graph { position: relative; width: fit-content; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 20px 12px; overflow: auto; }
 .home-page .gwrap { --cell: 20px; width: max-content; }
 .home-page .months { display: grid; gap: 4px; margin-left: 36px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--muted); height: 16px; margin-bottom: 8px; }
 .home-page .months span { white-space: nowrap; }
@@ -173,6 +173,13 @@ body:has(.home-page)::before {
   .home-page nav { display: contents; }
   .home-page nav a { padding: 6px 10px; font-size: 14px; }
   .home-page .toggle { margin-left: 0; border: 0; background: transparent; padding: 6px 10px; }
+}
+
+/* Phone: the card takes the full width and the squares shrink so every week fits.
+   118px is the page gutters (40), card padding and border (42) and the weekday labels (36). */
+@media (max-width: 480px) {
+  .home-page .graph { width: auto; }
+  .home-page .gwrap { --cell: min(20px, calc((100vw - 118px - (var(--weeks) - 1) * 4px) / var(--weeks))); }
 }
 
 @media (prefers-reduced-motion: reduce) {

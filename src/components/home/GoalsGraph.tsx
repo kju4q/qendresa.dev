@@ -79,7 +79,7 @@ export default function GoalsGraph() {
         <i />
       </div>
       <GoalsTooltip>
-        <div className="gwrap">
+        <div className="gwrap" style={{ "--weeks": weeks } as React.CSSProperties}>
           <div className="months" style={columns}>
             {Array.from({ length: weeks }, (_, w) => (
               <span key={w}>{labelAt.get(w)}</span>

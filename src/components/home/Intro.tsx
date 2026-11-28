@@ -6,16 +6,18 @@ export default function Intro() {
     <header className="hero">
       <div>
         <span className="eb">❯ hi, I&apos;m Qendresa</span>
-        <h1 className="serif">Start building, technical or not.</h1>
+        <h1 className="serif">Built every day, shared as I go.</h1>
         <p>
           I&apos;m a software engineer, founder, and creator with nine years of
           experience building products and communities, and I believe everyone
-          should get to be a builder, which is why I build with Claude Code and
-          Codex every day and post what runs, what goes sideways, and what would
-          make your work easier.{" "}
+          should get to be a builder. Most days you&apos;ll find me building
+          something I got curious about, an agent, a tool, a tiny model on my
+          laptop, then taking it apart to see why it worked, and I write it all
+          down as I go because the figuring out is the part I like most.{" "}
           <b>
-            That&apos;s what connects the tools I ship, the hackathons I run, and
-            the prompts and skills I give away here.
+            That&apos;s what this site holds: the tools I&apos;m shipping, the
+            hackathons I run, the prompts and skills I give away, and whatever
+            has my attention this week.
           </b>
         </p>
         <div className="cta">

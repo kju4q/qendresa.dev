@@ -78,6 +78,8 @@ export default function GoalsGraph() {
         <span className="eb">in progress, updated daily</span>
         <i />
       </div>
+      {/* Centered under the eyebrow for now. Once the goals card exists, this row
+          becomes two cards side by side: the graph on the left, goals on the right. */}
       <GoalsTooltip>
         <div className="gwrap" style={{ "--weeks": weeks } as React.CSSProperties}>
           <div className="months" style={columns}>

@@ -90,7 +90,8 @@ body:has(.home-page)::before {
 .home-page .sec h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin: 10px 0 28px; text-wrap: balance; }
 .home-page .rule { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
 .home-page .rule i { flex: 1; border-top: 1px solid var(--line); }
-.home-page .graph { position: relative; width: fit-content; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 20px 12px; overflow: auto; }
+/* Centered for now. Once the goals card exists this row becomes two cards side by side: graph left, goals right. */
+.home-page .graph { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 20px 12px; overflow: auto; }
 .home-page .gwrap { --cell: 20px; width: max-content; }
 .home-page .months { display: grid; gap: 4px; margin-left: 36px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--muted); height: 16px; margin-bottom: 8px; }
 .home-page .months span { white-space: nowrap; }

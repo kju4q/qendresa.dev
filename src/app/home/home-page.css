@@ -91,25 +91,28 @@ body:has(.home-page)::before {
 .home-page .rule { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
 .home-page .rule i { flex: 1; border-top: 1px solid var(--line); }
 .home-page .graph { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 20px 12px; overflow: auto; }
-.home-page .gwrap { min-width: 760px; }
-.home-page .months { display: grid; grid-template-columns: repeat(52, 1fr); margin-left: 36px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--muted); height: 16px; margin-bottom: 8px; }
+.home-page .gwrap { --cell: 20px; width: max-content; }
+.home-page .months { display: grid; gap: 4px; margin-left: 36px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--muted); height: 16px; margin-bottom: 8px; }
 .home-page .months span { white-space: nowrap; }
 .home-page .gbody { display: grid; grid-template-columns: 36px 1fr; }
-.home-page .dayl { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.home-page .dayl span { height: 13px; line-height: 13px; }
-.home-page .cells { display: grid; grid-template-columns: repeat(52, 1fr); grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; }
-.home-page .cells i { aspect-ratio: 1; border-radius: 3px; display: block; background: var(--line); cursor: default; }
-.home-page .cells i:hover { outline: 1px solid var(--ink); }
-.home-page .cells i.future { visibility: hidden; }
-.home-page .l1 { background: var(--pink-soft) !important; }
-.home-page .l2 { background: var(--pink) !important; }
-.home-page .l3 { background: var(--rose) !important; }
-.home-page .l4 { background: var(--ink) !important; }
-:root[data-theme="dark"] .home-page .l4 { background: var(--butter) !important; }
+.home-page .dayl { display: grid; grid-template-rows: repeat(7, var(--cell)); gap: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.home-page .dayl span { line-height: var(--cell); }
+.home-page .cells { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--cell)); gap: 4px; }
+.home-page .cells i { border-radius: 4px; display: block; cursor: default; }
+.home-page .cells i[data-t]:hover { outline: 1px solid var(--ink); }
+.home-page .cells i.out { visibility: hidden; }
+/* Five steps of pink, lightest for zero (and days still to come), darkest for the busiest day */
+.home-page .goals { --g0: var(--pink-soft); --g1: var(--pink); --g2: color-mix(in srgb, var(--pink), var(--rose)); --g3: var(--rose); --g4: color-mix(in srgb, var(--rose) 65%, var(--ink)); }
+:root[data-theme="dark"] .home-page .goals { --g1: color-mix(in srgb, var(--pink-soft) 75%, var(--pink)); --g2: color-mix(in srgb, var(--pink-soft), var(--pink)); --g3: color-mix(in srgb, var(--pink-soft) 25%, var(--pink)); --g4: var(--pink); }
+.home-page .goals .l0 { background: var(--g0); }
+.home-page .goals .l1 { background: var(--g1); }
+.home-page .goals .l2 { background: var(--g2); }
+.home-page .goals .l3 { background: var(--g3); }
+.home-page .goals .l4 { background: var(--g4); }
 .home-page .legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 10px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--muted); }
-.home-page .legend i { width: 11px; height: 11px; border-radius: 2px; background: var(--line); display: block; }
+.home-page .legend i { width: 11px; height: 11px; border-radius: 2px; display: block; }
 .home-page .legend span { margin: 0 4px; }
-.home-page .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 18px; padding: 8px 12px; border-radius: 10px; transform: translate(-50%, -110%); white-space: nowrap; z-index: 3; }
+.home-page .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 18px; padding: 8px 12px; border-radius: 10px; transform: translate(-50%, -110%); white-space: pre; z-index: 3; }
 
 /* three doors */
 .home-page .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

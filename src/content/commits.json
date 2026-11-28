@@ -1,0 +1,294 @@
+{
+  "days": {
+    "2024-09-04": {
+      "count": 6,
+      "messages": [
+        "init",
+        "Create CNAME",
+        "Update CNAME",
+        "Update CNAME",
+        "Update CNAME"
+      ]
+    },
+    "2024-09-07": {
+      "count": 2,
+      "messages": [
+        "fixes",
+        "Merge branch 'main' of https://github.com/qendresahoti/qendresa.dev"
+      ]
+    },
+    "2024-09-09": {
+      "count": 1,
+      "messages": [
+        "init"
+      ]
+    },
+    "2024-09-19": {
+      "count": 2,
+      "messages": [
+        "init",
+        "test"
+      ]
+    },
+    "2024-09-20": {
+      "count": 1,
+      "messages": [
+        "basic design of my site"
+      ]
+    },
+    "2024-10-10": {
+      "count": 1,
+      "messages": [
+        "add description"
+      ]
+    },
+    "2024-11-28": {
+      "count": 5,
+      "messages": [
+        "add articles -wip",
+        "dynamic render of the articles",
+        "changes",
+        "changes",
+        "changes"
+      ]
+    },
+    "2024-11-29": {
+      "count": 1,
+      "messages": [
+        "changes"
+      ]
+    },
+    "2024-11-30": {
+      "count": 1,
+      "messages": [
+        "changes"
+      ]
+    },
+    "2024-12-01": {
+      "count": 7,
+      "messages": [
+        "changes",
+        "changes",
+        "changes",
+        "favicon added",
+        "last changes"
+      ]
+    },
+    "2024-12-02": {
+      "count": 7,
+      "messages": [
+        "changes",
+        "changes",
+        "changes",
+        "changes",
+        "changes"
+      ]
+    },
+    "2024-12-03": {
+      "count": 1,
+      "messages": [
+        "changes"
+      ]
+    },
+    "2024-12-04": {
+      "count": 2,
+      "messages": [
+        "changes",
+        "changes"
+      ]
+    },
+    "2024-12-06": {
+      "count": 2,
+      "messages": [
+        "changes",
+        "changes"
+      ]
+    },
+    "2024-12-12": {
+      "count": 1,
+      "messages": [
+        "link fix"
+      ]
+    },
+    "2025-08-14": {
+      "count": 2,
+      "messages": [
+        "fix: modernize codebase and improve error handling",
+        "docs: add Cursor workspace collaboration guides"
+      ]
+    },
+    "2025-08-15": {
+      "count": 7,
+      "messages": [
+        "fix: separate client/server components to fix build error",
+        "feat: Add dynamic location system replacing hardcoded",
+        "feat: redesign terminal UI & fix location API",
+        "style changes",
+        "layout changes"
+      ]
+    },
+    "2025-08-19": {
+      "count": 3,
+      "messages": [
+        "format code, and layout changes",
+        "fixes",
+        "fixes"
+      ]
+    },
+    "2025-08-20": {
+      "count": 3,
+      "messages": [
+        "fix: user lends on terminal",
+        "fixes",
+        "Layout changes"
+      ]
+    },
+    "2025-08-21": {
+      "count": 2,
+      "messages": [
+        "lint fix",
+        "changes on blog page"
+      ]
+    },
+    "2025-08-25": {
+      "count": 1,
+      "messages": [
+        "bugfixes"
+      ]
+    },
+    "2025-08-26": {
+      "count": 2,
+      "messages": [
+        "nomad location added",
+        "enhancements"
+      ]
+    },
+    "2025-08-27": {
+      "count": 2,
+      "messages": [
+        "vibe projects page added",
+        "bugfix"
+      ]
+    },
+    "2025-08-28": {
+      "count": 2,
+      "messages": [
+        "small fix",
+        "comment"
+      ]
+    },
+    "2025-09-02": {
+      "count": 1,
+      "messages": [
+        "addition"
+      ]
+    },
+    "2025-09-05": {
+      "count": 3,
+      "messages": [
+        "new article added",
+        "improvements",
+        "comment"
+      ]
+    },
+    "2025-09-10": {
+      "count": 1,
+      "messages": [
+        "updates: added talks section"
+      ]
+    },
+    "2025-09-19": {
+      "count": 2,
+      "messages": [
+        "fixes",
+        "newsletter page added"
+      ]
+    },
+    "2025-09-21": {
+      "count": 2,
+      "messages": [
+        "add newsletter signup with mailchimp integration",
+        "ui fix"
+      ]
+    },
+    "2026-01-06": {
+      "count": 1,
+      "messages": [
+        "new page added"
+      ]
+    },
+    "2026-01-07": {
+      "count": 3,
+      "messages": [
+        "fix build",
+        "content foundation fixes",
+        "fixes"
+      ]
+    },
+    "2026-01-12": {
+      "count": 6,
+      "messages": [
+        "terminal changes",
+        "changes",
+        "ui changes",
+        "fix newsetter",
+        "fix build"
+      ]
+    },
+    "2026-01-13": {
+      "count": 2,
+      "messages": [
+        "add the manychat workflows",
+        "fix build"
+      ]
+    },
+    "2026-04-18": {
+      "count": 2,
+      "messages": [
+        "add content moderation to hot takes",
+        "Update next-mdx-remote to v6 to fix Vercel security check"
+      ]
+    },
+    "2026-05-13": {
+      "count": 1,
+      "messages": [
+        "changes"
+      ]
+    },
+    "2026-10-28": {
+      "count": 3,
+      "messages": [
+        "Restyle terminal to design system",
+        "add design system",
+        "Landing ground to pink soft"
+      ]
+    },
+    "2026-10-29": {
+      "count": 1,
+      "messages": [
+        "Rebuild home page to new design"
+      ]
+    },
+    "2026-11-09": {
+      "count": 2,
+      "messages": [
+        "Add design references for home and resources",
+        "Add resources design reference"
+      ]
+    },
+    "2026-11-23": {
+      "count": 1,
+      "messages": [
+        "Add llms.txt and link it in the site head"
+      ]
+    },
+    "2026-11-28": {
+      "count": 3,
+      "messages": [
+        "Merge pull request #1 from kju4q/agent-file",
+        "Merge main, add llms.txt link",
+        "Replace /home hero title, bio and closing line"
+      ]
+    }
+  }
+}

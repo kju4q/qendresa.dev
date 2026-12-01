@@ -21,9 +21,10 @@ export default function Intro() {
           </b>
         </p>
         <div className="cta">
-          <Link className="btn" href="/resources">
-            Open the resources
-          </Link>
+          {/* Not a link until /resources opens; disabled styling from the design system */}
+          <span className="btn is-soon" aria-disabled="true">
+            Resources, coming soon
+          </span>
           <Link className="ghost" href="/">
             ❯ or start in the terminal
           </Link>

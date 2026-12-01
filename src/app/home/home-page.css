@@ -79,6 +79,9 @@ body:has(.home-page)::before {
 .home-page .cta { margin-top: 28px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .home-page .btn { font: 600 16px/24px var(--font-sans); padding: 12px 22px; border-radius: var(--radius-pill); border: 0; background: var(--butter); color: var(--on-butter); cursor: pointer; display: inline-block; transition: transform var(--fast); }
 .home-page .btn:active { transform: scale(.97); }
+/* Disabled pill: quiet surface instead of butter, 45% opacity, no hover or press */
+.home-page .btn.is-soon { background: var(--surface); color: var(--ink); border: 1px solid var(--line); opacity: .45; cursor: default; user-select: none; }
+.home-page .btn.is-soon:active { transform: none; }
 .home-page .ghost { font-family: var(--font-mono); font-size: 14px; color: var(--rose); }
 .home-page .photo { aspect-ratio: 4/5; border-radius: 28px; background: var(--pink-soft); border: 1px solid var(--line); position: relative; overflow: hidden; }
 .home-page .photo img { object-fit: cover; }

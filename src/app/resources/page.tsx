@@ -1,32 +1,20 @@
-import "@/app/home/home-page.css";
 import "./resources.css";
-import NavPill from "@/components/home/NavPill";
-import HomeFooter from "@/components/home/HomeFooter";
+import ComingSoon from "@/components/home/ComingSoon";
 import ResourceLibrary, { type Resource } from "@/components/resources/ResourceLibrary";
 import resources from "@/content/resources.json";
 
 export const metadata = { title: "Resources | Qendresa Hoti" };
 
+// The library is built but not public yet: it renders only as the blurred,
+// inert preview behind the coming-soon note
 export default function ResourcesPage() {
   return (
-    <div className="home-page">
-      <div className="wrap">
-        <NavPill current="/resources" />
-        <header className="rhead">
-          <span className="eb">❯ resources</span>
-          <h1 className="serif">The library</h1>
-          <p>
-            Everything I build to make my own work with AI easier, kept here so
-            you can use it the same day: the prompts I run before I start, the
-            skills that install into whichever agent you work with, the
-            checklists I go through before I trust anything, and the setups
-            behind all of it. Each one was run on my own projects first, and
-            each one is free.
-          </p>
-        </header>
-        <ResourceLibrary items={resources as Resource[]} />
-        <HomeFooter />
-      </div>
-    </div>
+    <ComingSoon
+      route="/resources"
+      name="resources"
+      title="Free resources"
+      sentence="The prompts, skills and setups I run on my own projects, written up so you can use them the same day."
+      preview={<ResourceLibrary items={resources as Resource[]} />}
+    />
   );
 }

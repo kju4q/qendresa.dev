@@ -1,11 +1,5 @@
 import { commandDescriptions, availableCommands } from "../config/terminal";
 import { formatWeatherOutput } from "../helpers/weather";
-import {
-  checkCityGuess,
-  formatGuessResponse,
-  checkCityGuessSync,
-  formatGuessResponseSync,
-} from "../helpers/location";
 
 export type CommandResponse = {
   output: string;
@@ -29,24 +23,16 @@ export async function processCommand(
   switch (normalizedCommand) {
     case "clear":
       return { output: "CLEAR_TERMINAL" }; // Special case handled by the terminal
-    case "g":
-      return { output: "Entering guess mode..." };
     case "h":
     case "hot":
       return {
         output: `Hot board mode is available in the split terminal. Type "hot board" to open it.`,
         type: "command",
       };
-    case "guess":
-      return handleGuess(args);
     case "help":
       return {
         output: `<div class="help-section">
           <div class="help-title">Available Commands:</div>
-          <div class="command-entry">
-            <span class="command-name">g</span>
-            <span class="command-desc">Start "Guess my city" game</span>
-          </div>
           <div class="command-entry">
             <span class="command-name">h</span>
             <span class="command-desc">Open "Hot board" mode</span>
@@ -64,7 +50,7 @@ export async function processCommand(
       };
     default:
       return {
-        output: `Command not found: ${command}\n\nAvailable commands:\n- g (guess my city)\n- h (hot take)\n- clear`,
+        output: `Command not found: ${command}\n\nAvailable commands:\n- h (hot take)\n- clear`,
         error: true,
       };
   }
@@ -82,7 +68,7 @@ function handleHelp(): CommandResponse {
         `  ${cmd.padEnd(10)} - ${commandDescriptions[cmd] || "No description"}`
     ),
     "",
-    "Try them out! For example: 'weather' or 'guess london'",
+    "Try them out! For example: 'hot board'",
   ].join("\n");
 
   return { output: helpOutput };
@@ -146,41 +132,6 @@ async function handleTime(): Promise<CommandResponse> {
         error instanceof Error ? error.message : "Unknown error"
       }`,
       error: true,
-    };
-  }
-}
-
-/**
- * Process city guess
- */
-async function handleGuess(args: string[]): Promise<CommandResponse> {
-  if (!args.length) {
-    return {
-      output: "Please provide a city to guess. For example: 'guess tokyo'",
-      error: true,
-    };
-  }
-
-  const guessedCity = args.join(" ");
-
-  try {
-    // Use async versions for accurate location data
-    const result = await checkCityGuess(guessedCity);
-    const response = await formatGuessResponse(guessedCity, result);
-
-    return {
-      output: response,
-      success: result === "correct",
-    };
-  } catch (error) {
-    // Fallback to sync versions if async fails
-    console.error("Error in handleGuess:", error);
-    const result = checkCityGuessSync(guessedCity);
-    const response = formatGuessResponseSync(guessedCity, result);
-
-    return {
-      output: response,
-      success: result === "correct",
     };
   }
 }

@@ -32,8 +32,7 @@ export default function SimpleTerminal() {
     }>
   >([]); // Start empty
   const [accentColor, setAccentColor] = useState("var(--q-accent)");
-  const [mode, setMode] = useState<"landing" | "guess" | "hotboard">("landing");
-  const [guessCount, setGuessCount] = useState(0);
+  const [mode, setMode] = useState<"landing" | "hotboard">("landing");
   const [anonId, setAnonId] = useState<string | null>(null);
   const [hotTakes, setHotTakes] = useState<
     Array<{
@@ -69,23 +68,6 @@ export default function SimpleTerminal() {
     return generated;
   };
 
-  // Start guess city mode
-  const startGuessMode = () => {
-    setMode("guess");
-    setGuessCount(0);
-    setOutputLines([
-      {
-        content: `<div class="guess-intro">
-          <div class="text-[var(--q-accent)] font-semibold">🌏 Guess what city I'm in right now</div>
-          <p>You have 3 tries to guess my current location!</p>
-          <p>Simply type a city name and press Enter (e.g. <span class="text-[var(--q-accent)]">paris</span>)</p>
-        </div>`,
-        type: "system",
-      },
-    ]);
-    setTimeout(focusInput, 100);
-  };
-
   // Start hot board mode
   const startHotBoardMode = () => {
     setMode("hotboard");
@@ -113,116 +95,11 @@ export default function SimpleTerminal() {
       },
       {
         content: `<div class="mt-2">
-          <span class="interactive-option" data-option="g"><span class="qos-kw">[ g ]</span> guess my city</span>    
           <span class="interactive-option" data-option="hot"><span class="qos-kw">[ hot ]</span> hot board</span>
         </div>`,
         type: "system",
       },
     ]);
-  };
-
-  // Handle guess city command
-  const handleGuessCommand = async (args: string[]) => {
-    if (!args.length) {
-      setOutputLines((prev) => [
-        ...prev,
-        {
-          content:
-            'Please enter a city name after "guess". For example: guess paris',
-          type: "error",
-        },
-      ]);
-      return;
-    }
-
-    const guessedCity = args.join(" ");
-
-    // Show loading indicator
-    setOutputLines((prev) => [
-      ...prev,
-      {
-        content: `<span class="terminal-loading">${terminalConfig.loadingText}</span>`,
-        type: "system",
-      },
-    ]);
-
-    try {
-      // Call the same API endpoint as before, but handle the response differently
-      const response = await processCommand("guess", args);
-
-      // Remove loading text
-      setOutputLines((prev) =>
-        prev.filter(
-          (line) =>
-            !line.content.includes(terminalConfig.loadingText.replace("⟳", ""))
-        )
-      );
-
-      // Check if it's correct
-      const isCorrect = response.success;
-
-      if (isCorrect) {
-        // They got it right!
-        setOutputLines((prev) => [
-          ...prev,
-          { content: response.output, type: "success" },
-          {
-            content: `<div class="mt-4"><span class="text-[var(--q-muted)]">Type</span> <span class="text-[var(--q-accent)] terminal-command" data-command="cd /">cd /</span> <span class="text-[var(--q-muted)]">to return to main site</span></div>`,
-            type: "system",
-          },
-        ]);
-        setGuessCount(0);
-      } else {
-        // Wrong guess, increment counter
-        const newGuessCount = guessCount + 1;
-        setGuessCount(newGuessCount);
-
-        // Add hint based on the number of guesses
-        let hint = "";
-
-        if (newGuessCount === 1) {
-          // First hint - timezone/region
-          hint = `<div class="guess-hint mt-1"><span class="text-[var(--q-warning)]">Hint #1:</span> <span>I'm in the ${getRandomRegionHint()} region.</span></div>`;
-        } else if (newGuessCount === 2) {
-          // Second hint - coastal/language
-          hint = `<div class="guess-hint mt-1"><span class="text-[var(--q-warning)]">Hint #2:</span> <span>The city is ${
-            Math.random() > 0.5 ? "coastal" : "not coastal"
-          } and people here commonly speak ${getRandomLanguageHint()}.</span></div>`;
-        } else if (newGuessCount >= 3) {
-          // Final attempt - reveal answer
-          try {
-            const locationResponse = await fetch("/api/nomad/location");
-            const locationData = await locationResponse.json();
-            const currentCity = locationData.city || "Unknown";
-
-            hint = `<div class="guess-reveal mt-1"><span class="text-[var(--q-accent)]">Game over!</span> <span>I'm currently in <b>${currentCity}</b>.</span><div class="mt-1"><span class="text-[var(--q-muted)]">Type</span> <span class="text-[var(--q-accent)] terminal-command" data-command="cd /">cd /</span> <span class="text-[var(--q-muted)]">to return to main site</span></div></div>`;
-          } catch (error) {
-            hint = `<div class="guess-reveal mt-1"><span class="text-[var(--q-accent)]">Game over!</span> <span>I couldn't reveal my location due to an error.</span><div class="mt-1"><span class="text-[var(--q-muted)]">Type</span> <span class="text-[var(--q-accent)] terminal-command" data-command="cd /">cd /</span> <span class="text-[var(--q-muted)]">to return to main site</span></div></div>`;
-          }
-        }
-
-        setOutputLines((prev) => [
-          ...prev,
-          { content: `${response.output}${hint}`, type: "output" },
-        ]);
-      }
-    } catch (error) {
-      setOutputLines((prev) =>
-        prev.filter(
-          (line) => !line.content.includes(terminalConfig.loadingText)
-        )
-      );
-
-      setOutputLines((prev) => [
-        ...prev,
-        {
-          content: `Error processing guess: ${
-            error instanceof Error ? error.message : "Unknown error"
-          }`,
-          type: "error",
-        },
-      ]);
-    }
   };
 
   const fetchHotTakes = async () => {
@@ -296,35 +173,6 @@ export default function SimpleTerminal() {
     }
   };
 
-  // Helper functions for hints
-  const getRandomRegionHint = (): string => {
-    const regions = [
-      "Europe",
-      "Asia",
-      "North America",
-      "South America",
-      "Africa",
-      "Australia",
-      "Middle East",
-    ];
-    return regions[Math.floor(Math.random() * regions.length)];
-  };
-
-  const getRandomLanguageHint = (): string => {
-    const languages = [
-      "English",
-      "Spanish",
-      "French",
-      "German",
-      "Italian",
-      "Japanese",
-      "Mandarin",
-      "Arabic",
-      "Portuguese",
-    ];
-    return languages[Math.floor(Math.random() * languages.length)];
-  };
-
   // Initialize the terminal
   useEffect(() => {
     // Display welcome message at initialization
@@ -359,9 +207,7 @@ export default function SimpleTerminal() {
           const optionType = (e.currentTarget as HTMLElement).getAttribute(
             "data-option"
           );
-          if (optionType === "g") {
-            startGuessMode();
-          } else if (optionType === "hot") {
+          if (optionType === "hot") {
             startHotBoardMode();
           }
         });
@@ -486,10 +332,7 @@ export default function SimpleTerminal() {
 
     // Landing mode keyboard shortcuts
     if (mode === "landing") {
-      if (trimmedInput.toLowerCase() === "g") {
-        startGuessMode();
-        return;
-      } else if (
+      if (
         trimmedInput.toLowerCase() === "h" ||
         trimmedInput.toLowerCase() === "hot" ||
         trimmedInput.toLowerCase() === "hot board"
@@ -497,16 +340,6 @@ export default function SimpleTerminal() {
         startHotBoardMode();
         return;
       }
-    }
-
-    // Handle direct city guesses in guess mode (without requiring "guess" command)
-    // But make sure to exclude our special commands (clear, cd, cd/, cd..)
-    if (mode === "guess") {
-      // In guess mode, treat any input as a city guess
-      await handleGuessCommand([trimmedInput]);
-      // Prevent further input except for the return button
-      inputRef.current?.blur();
-      return;
     }
 
     // Handle direct hot take inputs in hot board mode
@@ -527,17 +360,8 @@ export default function SimpleTerminal() {
       // Parse and execute command
       const { command, args } = parseCommandLine(trimmedInput);
 
-      // Handle explicit command prefixes (regardless of mode)
-      if (command.toLowerCase() === "guess") {
-        await handleGuessCommand(args);
-        return;
-      }
-
-      // If g/h commands are entered, switch modes regardless of current mode
-      if (command.toLowerCase() === "g") {
-        startGuessMode();
-        return;
-      } else if (command.toLowerCase() === "h") {
+      // If h/hot commands are entered, switch modes regardless of current mode
+      if (command.toLowerCase() === "h") {
         startHotBoardMode();
         return;
       } else if (command.toLowerCase() === "hot") {
@@ -590,10 +414,6 @@ export default function SimpleTerminal() {
       // Execute command on Enter
       e.preventDefault();
       handleExecuteCommand();
-    } else if (e.key === "g" && mode === "landing" && input === "") {
-      // Start guess mode with 'g' key
-      e.preventDefault();
-      startGuessMode();
     } else if (e.key === "Tab") {
       // Tab completion
       e.preventDefault();

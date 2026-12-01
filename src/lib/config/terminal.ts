@@ -20,13 +20,11 @@ export const terminalConfig = {
 };
 
 // Available terminal commands
-export const availableCommands = ["g", "h", "hot", "guess", "clear"];
+export const availableCommands = ["h", "hot", "clear"];
 
 // Command help text
 export const commandDescriptions: Record<string, string> = {
-  g: 'Start "Guess my city" game',
   h: 'Open "Hot board" mode',
   hot: 'Open "Hot board" mode',
-  guess: 'Make a city guess (e.g., "guess paris")',
   clear: "Clear the terminal",
 };

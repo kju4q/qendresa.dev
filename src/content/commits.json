@@ -273,13 +273,23 @@
       ]
     },
     "2026-11-28": {
-      "count": 10,
+      "count": 14,
       "messages": [
         "Merge pull request #1 from kju4q/agent-file",
         "Merge main, add llms.txt link",
         "Replace /home hero title, bio and closing line",
         "Show this repo's commits in a rolling three-month graph on /home",
         "Add placeholder /resources, /products and /writing pages so home links resolve"
+      ]
+    },
+    "2026-12-01": {
+      "count": 5,
+      "messages": [
+        "Replace section pages with a shared coming-soon page over a blurred preview",
+        "Make the hero resources button a disabled coming-soon pill",
+        "Point the around-the-internet boxes at four real GitHub pieces",
+        "Remove the guess-my-city mode from the terminal",
+        "Point the terminal welcome line at the hot board"
       ]
     }
   }

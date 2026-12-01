@@ -1,18 +1,19 @@
 // Writes src/content/commits.json from this repo's git log: commits per day
-// with the first line of each message. Days are author dates in this
-// machine's local timezone, the same one the page uses for "today".
+// with the first line of each message. Days are author dates converted to
+// SITE_TIMEZONE, the same zone the page uses for "today".
 // The page reads the file and never runs git itself.
 // Not part of the build. Run it locally with npm run graph and commit the result.
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
+import { siteDayKey } from "../src/lib/config/timezone.mjs";
 
 const OUT = new URL("../src/content/commits.json", import.meta.url);
 const MAX_MESSAGES = 5;
 
 let log;
 try {
-  // format-local converts each author date to this machine's timezone
-  log = execFileSync("git", ["log", "--date=format-local:%Y-%m-%d", "--format=%ad%x1f%s"], {
+  // Exact instants with their offset; the day is worked out in SITE_TIMEZONE below
+  log = execFileSync("git", ["log", "--date=iso-strict", "--format=%ad%x1f%s"], {
     encoding: "utf8",
     maxBuffer: 16 * 1024 * 1024,
   });
@@ -28,7 +29,7 @@ const days = {};
 for (const line of log.trim().split("\n").reverse()) {
   if (!line) continue;
   const [date, subject = ""] = line.split("\x1f");
-  const key = date.slice(0, 10);
+  const key = siteDayKey(new Date(date));
   const day = (days[key] ??= { count: 0, messages: [] });
   day.count += 1;
   if (day.messages.length < MAX_MESSAGES) day.messages.push(subject.trim());

@@ -4,37 +4,38 @@
 // separate file and merge them into the same day records.
 import commitsData from "@/content/commits.json";
 import GoalsTooltip from "./GoalsTooltip";
+import { siteDayKey } from "@/lib/config/timezone.mjs";
 
 type Day = { count: number; messages: string[] };
 
 const LEVELS = 4;
 const days = commitsData.days as Record<string, Day>;
 
-// Everything here is in the local timezone of the machine that renders the
-// page, the same timezone scripts/commits.mjs uses to bucket commits
-const pad = (n: number) => String(n).padStart(2, "0");
-const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const shortDate = (d: Date) => d.toLocaleDateString("en", { month: "short", day: "numeric" });
-const shortMonth = (d: Date) => d.toLocaleString("en", { month: "short" });
+// Calendar math runs on UTC dates used as plain calendar days, so neither the
+// server's timezone nor DST can shift a day. Only "today" comes from the clock,
+// read in SITE_TIMEZONE, the same zone scripts/commits.mjs buckets commits in.
+const DAY = 86400000;
+const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+const shortDate = (d: Date) =>
+  d.toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" });
+const shortMonth = (d: Date) => d.toLocaleString("en", { month: "short", timeZone: "UTC" });
 
 export default function GoalsGraph() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = now.getMonth();
-  const today = new Date(y, m, now.getDate());
+  const [y, mm, dd] = siteDayKey(new Date()).split("-").map(Number);
+  const m = mm - 1;
+  const today = new Date(Date.UTC(y, m, dd));
   // A rolling three months: the previous, the current and the next month in full
-  const first = new Date(y, m - 1, 1);
-  const last = new Date(y, m + 2, 0);
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const last = new Date(Date.UTC(y, m + 2, 0));
   // Columns are weeks starting on Sunday, so the Mon/Wed/Fri labels line up with rows 1, 3, 5
-  const lead = first.getDay();
-  // Days are stepped by calendar date, never by 24h, so DST changes can't skip or repeat one
-  const dateAt = (i: number) => new Date(y, m - 1, 1 - lead + i);
-  const span = lead + Math.round((last.getTime() - first.getTime()) / 86400000) + 1;
+  const lead = first.getUTCDay();
+  const dateAt = (i: number) => new Date(first.getTime() + (i - lead) * DAY);
+  const span = lead + Math.round((last.getTime() - first.getTime()) / DAY) + 1;
   const weeks = Math.ceil(span / 7);
 
   // Shades scale by the busiest day in this window
   let max = 0;
-  for (let d = new Date(first); d <= today && d <= last; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+  for (let d = first; d <= today && d <= last; d = new Date(d.getTime() + DAY)) {
     max = Math.max(max, days[dayKey(d)]?.count ?? 0);
   }
 
@@ -42,7 +43,7 @@ export default function GoalsGraph() {
   const labelAt = new Map<number, string>();
   for (let i = 0; i < weeks * 7; i++) {
     const d = dateAt(i);
-    if (d.getDate() === 1 && d >= first && d <= last) labelAt.set(Math.floor(i / 7), shortMonth(d));
+    if (d.getUTCDate() === 1 && d >= first && d <= last) labelAt.set(Math.floor(i / 7), shortMonth(d));
   }
 
   const cells = [];

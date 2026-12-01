@@ -1,26 +1,34 @@
 [
   {
     "platform": "github",
-    "title": "The harness tax",
-    "description": "Same model, five times the bill",
-    "href": "https://github.com/kju4q/q-agent-harness/blob/main/docs/harness-tax.md",
+    "title": "AI weekend builds, vol 6",
+    "description": "Volume six: the twenty-minute model and four plans.",
+    "href": "https://github.com/kju4q/ai-weekend-builds/tree/main/vol-6",
     "icon": "❯",
     "tone": "violet"
   },
   {
-    "platform": "video",
-    "title": "Where your data goes",
-    "description": "An agent reads Notion and Temu before sign up",
-    "href": "https://www.instagram.com/qendresahhoti",
-    "icon": "▶",
+    "platform": "github",
+    "title": "Three harnesses, one task",
+    "description": "Same task in Claude Code, Codex and Hermes, and what the ARC-AGI study adds.",
+    "href": "https://github.com/kju4q/q-agent-harness/blob/main/docs/three-harnesses.md",
+    "icon": "❯",
     "tone": "rose"
   },
   {
-    "platform": "linkedin",
-    "title": "More than the model",
-    "description": "What the HuggingFace harness study changed",
-    "href": "https://www.linkedin.com/in/qendresahoti/",
-    "icon": "@",
+    "platform": "github",
+    "title": "Five Claude techniques, round three",
+    "description": "The second opinion, the Friday judge, and three more ways to think with Claude.",
+    "href": "https://github.com/kju4q/q-claude-skills/blob/main/skills/thinking/techniques-round-three.md",
+    "icon": "❯",
+    "tone": "honey"
+  },
+  {
+    "platform": "github",
+    "title": "The starter harness",
+    "description": "Five files to copy into any project so every agent reads the same thing first.",
+    "href": "https://github.com/kju4q/q-agent-harness/tree/main/starter",
+    "icon": "❯",
     "tone": "moss"
   }
 ]
